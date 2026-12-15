@@ -18,17 +18,18 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-    - uses:  # use the pre-existing github actions to check out the code
+    - uses: actions/checkout@v7
     - name: Set up Python 3.13
-      uses: # use the pre-existing github actions to set up python 3.13
+      uses: actions/setup-python@v7
       with:
         python-version: "3.13"
     - name: Install dependencies
       run: |
-        # install requirements.txt
+        python -m pip install --upgrade pip
+        if [ -f requirements.txt ]; then pip install -r requirements.txt; fi
     - name: Run Python Script
       run: |
-        # run python script
+        python your_script.py --file your_document.pdf
        
   
   
